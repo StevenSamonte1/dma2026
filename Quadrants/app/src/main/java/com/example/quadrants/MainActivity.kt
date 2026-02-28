@@ -7,9 +7,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -56,24 +54,24 @@ fun MainPage() {
                 modifier = Modifier.weight(1f)
             )
             Quadrants(
-                title = stringResource(R.string.first_title),
-                message = stringResource(R.string.first_description),
-                backgroundColor = colorResource(R.color.quadrant_1_bg),
+                title = stringResource(R.string.second_title),
+                message = stringResource(R.string.second_description),
+                backgroundColor = colorResource(R.color.quadrant_2_bg),
                 modifier = Modifier.weight(1f)
             )
         }
         Row(Modifier.weight(1f)
         ) {
             Quadrants(
-                title = stringResource(R.string.first_title),
-                message = stringResource(R.string.first_description),
-                backgroundColor = colorResource(R.color.quadrant_1_bg),
+                title = stringResource(R.string.third_title),
+                message = stringResource(R.string.third_description),
+                backgroundColor = colorResource(R.color.quadrant_3_bg),
                 modifier = Modifier.weight(1f)
             )
             Quadrants(
-                title = stringResource(R.string.first_title),
-                message = stringResource(R.string.first_description),
-                backgroundColor = colorResource(R.color.quadrant_1_bg),
+                title = stringResource(R.string.fourth_title),
+                message = stringResource(R.string.fourth_description),
+                backgroundColor = colorResource(R.color.quadrant_4_bg),
                 modifier = Modifier.weight(1f)
             )
         }
