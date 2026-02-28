@@ -3,6 +3,7 @@ package com.example.quadrants
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -14,6 +15,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -44,17 +47,21 @@ fun MainPage(modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun Quadrants(title: String, message: String, modifier: Modifier = Modifier) {
+fun Quadrants(title: String, message: String, backgroundColor: Color, modifier: Modifier = Modifier) {
     Column(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
+            .background(backgroundColor)
             .padding(16.dp)
             .fillMaxSize()
+
     ) {
         Text(
             text = title,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            modifier = modifier
+                .padding(bottom = 16.dp)
 
         )
         Text(
@@ -71,7 +78,8 @@ fun QuadrantsPreview() {
     QuadrantsTheme {
         Quadrants(
             title = stringResource(R.string.first_title),
-            message = stringResource(R.string.first_description)
+            message = stringResource(R.string.first_description),
+            backgroundColor = colorResource(R.color.quadrant_1_bg)
         )
     }
 }
