@@ -6,8 +6,10 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -42,8 +44,41 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun MainPage(modifier: Modifier = Modifier) {
+fun MainPage() {
+    Column(Modifier.fillMaxSize()
+    ) {
+        Row(Modifier.weight(1f)
+        ) {
+            Quadrants(
+                title = stringResource(R.string.first_title),
+                message = stringResource(R.string.first_description),
+                backgroundColor = colorResource(R.color.quadrant_1_bg),
+                modifier = Modifier.weight(1f)
+            )
+            Quadrants(
+                title = stringResource(R.string.first_title),
+                message = stringResource(R.string.first_description),
+                backgroundColor = colorResource(R.color.quadrant_1_bg),
+                modifier = Modifier.weight(1f)
+            )
+        }
+        Row(Modifier.weight(1f)
+        ) {
+            Quadrants(
+                title = stringResource(R.string.first_title),
+                message = stringResource(R.string.first_description),
+                backgroundColor = colorResource(R.color.quadrant_1_bg),
+                modifier = Modifier.weight(1f)
+            )
+            Quadrants(
+                title = stringResource(R.string.first_title),
+                message = stringResource(R.string.first_description),
+                backgroundColor = colorResource(R.color.quadrant_1_bg),
+                modifier = Modifier.weight(1f)
+            )
+        }
 
+    }
 }
 
 @Composable
@@ -81,5 +116,13 @@ fun QuadrantsPreview() {
             message = stringResource(R.string.first_description),
             backgroundColor = colorResource(R.color.quadrant_1_bg)
         )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun MainPagePreview() {
+    QuadrantsTheme {
+        MainPage()
     }
 }
