@@ -95,7 +95,7 @@ fun Quadrants(title: String, message: String, backgroundColor: Color, modifier: 
         Text(
             text = title,
             fontWeight = FontWeight.Bold,
-            modifier = modifier
+            modifier = Modifier
                 .padding(bottom = 16.dp)
 
         )
