@@ -52,15 +52,15 @@ fun MainPage() {
         Row(Modifier.weight(1f)
         ) {
             Quadrants(
-                title = "France",
-                message = "",
+                title = stringResource(R.string.France),
+                message = stringResource(R.string.empty_string),
                 backgroundColor = colorResource(R.color.quadrant_1_bg),
                 flag = painterResource(R.drawable.france),
                 modifier = Modifier.weight(1f)
             )
             Quadrants(
-                title = "Australia",
-                message = "",
+                title = stringResource(R.string.Australia),
+                message = stringResource(R.string.empty_string),
                 backgroundColor = colorResource(R.color.quadrant_2_bg),
                 flag = painterResource(R.drawable.australia),
                 modifier = Modifier.weight(1f)
@@ -69,15 +69,15 @@ fun MainPage() {
         Row(Modifier.weight(1f)
         ) {
             Quadrants(
-                title = "Philippines",
-                message = "",
+                title = stringResource(R.string.Philippines),
+                message = stringResource(R.string.empty_string),
                 backgroundColor = colorResource(R.color.quadrant_3_bg),
                 flag = painterResource(R.drawable.philippines),
                 modifier = Modifier.weight(1f)
             )
             Quadrants(
-                title = "Tanzania",
-                message = "",
+                title = stringResource(R.string.Tanzania),
+                message = stringResource(R.string.empty_string),
                 backgroundColor = colorResource(R.color.quadrant_4_bg),
                 flag = painterResource(R.drawable.tanzania),
                 modifier = Modifier.weight(1f)
@@ -110,6 +110,7 @@ fun Quadrants(
                 contentDescription = null,
                 modifier = Modifier
                     .size(width = 200.dp, height = 80.dp)
+                    .padding(bottom = 10.dp)
             )
         }
         Text(

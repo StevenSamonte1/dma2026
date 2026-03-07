@@ -9,5 +9,10 @@
     <string name="third_description">A layout composable that places its children in a horizontal sequence.</string>
     <string name="fourth_title">Column composable</string>
     <string name="fourth_description">A layout composable that places its children in a vertical sequence.</string>
+    <string name="France">France</string>
+    <string name="empty_string" />
+    <string name="Australia">Australia</string>
+    <string name="Philippines">Philippines</string>
+    <string name="Tanzania">Tanzania</string>
 
 </resources>
