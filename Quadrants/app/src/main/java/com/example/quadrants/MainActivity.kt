@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -54,12 +55,14 @@ fun MainPage() {
                 title = stringResource(R.string.first_title),
                 message = stringResource(R.string.first_description),
                 backgroundColor = colorResource(R.color.quadrant_1_bg),
+                flag = null,
                 modifier = Modifier.weight(1f)
             )
             Quadrants(
                 title = stringResource(R.string.second_title),
                 message = stringResource(R.string.second_description),
                 backgroundColor = colorResource(R.color.quadrant_2_bg),
+                flag = null,
                 modifier = Modifier.weight(1f)
             )
         }
@@ -69,12 +72,14 @@ fun MainPage() {
                 title = stringResource(R.string.third_title),
                 message = stringResource(R.string.third_description),
                 backgroundColor = colorResource(R.color.quadrant_3_bg),
+                flag = null,
                 modifier = Modifier.weight(1f)
             )
             Quadrants(
                 title = stringResource(R.string.fourth_title),
                 message = stringResource(R.string.fourth_description),
                 backgroundColor = colorResource(R.color.quadrant_4_bg),
+                flag = null,
                 modifier = Modifier.weight(1f)
             )
         }
@@ -83,7 +88,13 @@ fun MainPage() {
 }
 
 @Composable
-fun Quadrants(title: String, message: String, backgroundColor: Color, modifier: Modifier = Modifier) {
+fun Quadrants(
+    title: String = "Title",
+    message: String = "Message",
+    backgroundColor: Color = Color.Gray,
+    flag: Painter? = painterResource(R.drawable.default_flag),
+    modifier: Modifier = Modifier
+) {
     Column(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -93,10 +104,14 @@ fun Quadrants(title: String, message: String, backgroundColor: Color, modifier: 
             .fillMaxSize()
 
     ) {
-        Image(
-            painter = painterResource(R.drawable.philippines),
-            contentDescription = ""
-        )
+        if (flag != null) {
+            Image(
+                painter = flag,
+                contentDescription = null,
+                modifier = Modifier
+                    .size(width = 250.dp, height = 50.dp)
+            )
+        }
         Text(
             text = title,
             fontWeight = FontWeight.Bold,
@@ -116,11 +131,7 @@ fun Quadrants(title: String, message: String, backgroundColor: Color, modifier: 
 @Composable
 fun QuadrantsPreview() {
     QuadrantsTheme {
-        Quadrants(
-            title = stringResource(R.string.first_title),
-            message = stringResource(R.string.first_description),
-            backgroundColor = colorResource(R.color.quadrant_1_bg)
-        )
+        Quadrants()
     }
 }
 
