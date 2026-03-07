@@ -52,34 +52,34 @@ fun MainPage() {
         Row(Modifier.weight(1f)
         ) {
             Quadrants(
-                title = stringResource(R.string.first_title),
-                message = stringResource(R.string.first_description),
+                title = "France",
+                message = "",
                 backgroundColor = colorResource(R.color.quadrant_1_bg),
-                flag = null,
+                flag = painterResource(R.drawable.france),
                 modifier = Modifier.weight(1f)
             )
             Quadrants(
-                title = stringResource(R.string.second_title),
-                message = stringResource(R.string.second_description),
+                title = "Australia",
+                message = "",
                 backgroundColor = colorResource(R.color.quadrant_2_bg),
-                flag = null,
+                flag = painterResource(R.drawable.australia),
                 modifier = Modifier.weight(1f)
             )
         }
         Row(Modifier.weight(1f)
         ) {
             Quadrants(
-                title = stringResource(R.string.third_title),
-                message = stringResource(R.string.third_description),
+                title = "Philippines",
+                message = "",
                 backgroundColor = colorResource(R.color.quadrant_3_bg),
-                flag = null,
+                flag = painterResource(R.drawable.philippines),
                 modifier = Modifier.weight(1f)
             )
             Quadrants(
-                title = stringResource(R.string.fourth_title),
-                message = stringResource(R.string.fourth_description),
+                title = "Tanzania",
+                message = "",
                 backgroundColor = colorResource(R.color.quadrant_4_bg),
-                flag = null,
+                flag = painterResource(R.drawable.tanzania),
                 modifier = Modifier.weight(1f)
             )
         }
@@ -109,7 +109,7 @@ fun Quadrants(
                 painter = flag,
                 contentDescription = null,
                 modifier = Modifier
-                    .size(width = 250.dp, height = 50.dp)
+                    .size(width = 200.dp, height = 80.dp)
             )
         }
         Text(
