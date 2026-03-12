@@ -31,25 +31,35 @@ val Montserrat = FontFamily(
     Font(R.font.montserrat_regular),
     Font(R.font.montserrat_bold, FontWeight.Bold)
 )
+
+val Stoke = FontFamily(
+    Font(R.font.stoke_regular)
+)
+
+val RobotoCondensed = FontFamily(
+    Font(R.font.roboto_condensed_regular),
+    Font(R.font.roboto_condensed_bold, FontWeight.Bold)
+)
+
 // Set of Material typography styles to start with
 val Typography = Typography(
     displayLarge = TextStyle(
-        fontFamily = AbrilFatface,
+        fontFamily = Stoke,
         fontWeight = FontWeight.Normal,
         fontSize = 36.sp
     ),
     displayMedium = TextStyle(
-        fontFamily = Montserrat,
+        fontFamily = RobotoCondensed,
         fontWeight = FontWeight.Bold,
         fontSize = 20.sp
     ),
     labelSmall = TextStyle(
-        fontFamily = Montserrat,
+        fontFamily = RobotoCondensed,
         fontWeight = FontWeight.Bold,
         fontSize = 14.sp
     ),
     bodyLarge = TextStyle(
-        fontFamily = Montserrat,
+        fontFamily = RobotoCondensed,
         fontWeight = FontWeight.Normal,
         fontSize = 14.sp
     ),
