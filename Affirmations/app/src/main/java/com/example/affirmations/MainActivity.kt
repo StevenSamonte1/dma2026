@@ -33,6 +33,16 @@ fun MainPage(modifier: Modifier = Modifier) {
 
 }
 
+@Composable
+fun AffirmationsApp () {
+
+}
+
+@Composable
+fun AffirmationsCard() {
+
+}
+
 @Preview(showBackground = true,
     showSystemUi = true,
     name = "My Preview")
