@@ -46,6 +46,11 @@ fun MainPage(modifier: Modifier = Modifier) {
 }
 
 @Composable
+fun AffirmationList(affirmationList: List<Affirmation>, modifier: Modifier = Modifier) {
+
+}
+
+@Composable
 fun AffirmationsApp () {
 
 }
