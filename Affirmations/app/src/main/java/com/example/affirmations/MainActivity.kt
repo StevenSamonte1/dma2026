@@ -53,9 +53,13 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun AffirmationsApp () {
+    val context = LocalContext.current
+
     AffirmationList(
         affirmationList = Datasource().loadAffirmations(),
-        onCardClick = {}
+        onCardClick = { affirmation ->
+            Toast.makeText(context,affirmation.stringResourceId,Toast.LENGTH_SHORT).show()
+        }
     )
 }
 
