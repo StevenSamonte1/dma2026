@@ -54,13 +54,22 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun AffirmationsApp () {
     val context = LocalContext.current
-
+    var selectedAffirmation by remember { mutableStateOf<Affirmation?>(null) }
+    
     AffirmationList(
         affirmationList = Datasource().loadAffirmations(),
         onCardClick = { affirmation ->
             Toast.makeText(context,affirmation.stringResourceId,Toast.LENGTH_SHORT).show()
+            selectedAffirmation = affirmation
         }
     )
+
+    selectedAffirmation?.let { affirmation ->
+        AffirmationDialog(
+            affirmation = affirmation,
+            onDismiss = {selectedAffirmation = null}
+        )
+    }
 }
 
 @Composable
