@@ -122,7 +122,7 @@ fun AffirmationDialog(
     affirmation: Affirmation,
     onDismiss: () -> Unit
 ) {
-    Dialog(onDismissRequest = onDismiss){
+    Dialog(onDismissRequest = {onDismiss()}) {
         AffirmationsCard(
             affirmation = affirmation,
             onCardClick = {}
