@@ -18,6 +18,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -50,16 +54,22 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun AffirmationsApp () {
     AffirmationList(
-        affirmationList = Datasource().loadAffirmations()
+        affirmationList = Datasource().loadAffirmations(),
+        onCardClick = {}
     )
 }
 
 @Composable
-fun AffirmationList(affirmationList: List<Affirmation>, modifier: Modifier = Modifier) {
+fun AffirmationList(
+    affirmationList: List<Affirmation>,
+    onCardClick: (Affirmation) -> Unit,
+    modifier: Modifier = Modifier
+) {
     LazyColumn(modifier = modifier) {
         items(affirmationList) { affirmation ->
             AffirmationsCard(
                 affirmation = affirmation,
+                onCardClick = {onCardClick(affirmation)},
                 modifier = Modifier.padding(8.dp)
             )
 
@@ -68,17 +78,13 @@ fun AffirmationList(affirmationList: List<Affirmation>, modifier: Modifier = Mod
 }
 
 @Composable
-fun AffirmationsCard(affirmation: Affirmation, modifier: Modifier = Modifier) {
-    val context = LocalContext.current
-    val affirmationString = stringResource(affirmation.stringResourceId)
+fun AffirmationsCard(
+    affirmation: Affirmation,
+    onCardClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     Card(
-        modifier = modifier
-            .clickable(
-                enabled = true,
-                onClick = {
-                    Toast.makeText(context,affirmationString,Toast.LENGTH_SHORT).show()
-                }
-            )
+        modifier = modifier.clickable {onCardClick()}
     ) {
         Column {
             Image(
