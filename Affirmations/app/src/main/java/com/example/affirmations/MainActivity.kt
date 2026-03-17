@@ -118,6 +118,7 @@ fun AffirmationsPreview() {
 @Composable
 fun AffirmationsCardPreview() {
     AffirmationsCard(
-        affirmation = Affirmation(R.string.affirmation1, R.drawable.image1)
+        affirmation = Affirmation(R.string.affirmation1, R.drawable.image1),
+        onCardClick = {}
     )
 }
