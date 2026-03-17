@@ -139,3 +139,12 @@ fun AffirmationsCardPreview() {
         onCardClick = {}
     )
 }
+
+@Preview
+@Composable
+fun AffirmationDialogPreview() {
+    AffirmationDialog(
+        affirmation = Affirmation(R.string.affirmation1, R.drawable.image1),
+        onDismiss = {}
+    )
+}
