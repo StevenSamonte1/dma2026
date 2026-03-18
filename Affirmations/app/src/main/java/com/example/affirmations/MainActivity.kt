@@ -21,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -54,20 +55,23 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun AffirmationsApp () {
     val context = LocalContext.current
-    var selectedAffirmation by remember { mutableStateOf<Affirmation?>(null) }
+    var selectedAffirmationId by rememberSaveable() { mutableStateOf<Int?>(null) }
     
     AffirmationList(
         affirmationList = Datasource().loadAffirmations(),
         onCardClick = { affirmation ->
             Toast.makeText(context,affirmation.stringResourceId,Toast.LENGTH_SHORT).show()
-            selectedAffirmation = affirmation
+            selectedAffirmationId = affirmation.stringResourceId
         }
     )
+
+    val affirmationList = Datasource().loadAffirmations()
+    val selectedAffirmation = affirmationList.find { affirmation -> affirmation.stringResourceId == selectedAffirmationId }
 
     selectedAffirmation?.let { affirmation ->
         AffirmationDialog(
             affirmation = affirmation,
-            onDismiss = {selectedAffirmation = null}
+            onDismiss = {selectedAffirmationId = null}
         )
     }
 }
