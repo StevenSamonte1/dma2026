@@ -121,7 +121,9 @@ fun CupcakeApp(
                     options = DataSource.flavors.map { id -> context.resources.getString(id) },
                     onSelectionChanged = {viewModel.setFlavor(it)},
                     onCancelButtonClicked = {},
-                    onNextButtonClicked = {},
+                    onNextButtonClicked = {
+                        navController.navigate(CupcakeScreen.Pickup.name)
+                    },
                     modifier = Modifier.fillMaxHeight()
                 )
             }
