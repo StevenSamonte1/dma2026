@@ -105,6 +105,7 @@ fun CupcakeApp(
             composable(route = CupcakeScreen.Start.name) {
                 StartOrderScreen(
                     quantityOptions = DataSource.quantityOptions,
+                    onNextButtonClicked = {},
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(dimensionResource(R.dimen.padding_medium))
@@ -116,6 +117,8 @@ fun CupcakeApp(
                     subtotal = uiState.price,
                     options = DataSource.flavors.map { id -> context.resources.getString(id) },
                     onSelectionChanged = {viewModel.setFlavor(it)},
+                    onCancelButtonClicked = {},
+                    onNextButtonClicked = {},
                     modifier = Modifier.fillMaxHeight()
                 )
             }
@@ -124,12 +127,16 @@ fun CupcakeApp(
                     subtotal = uiState.price,
                     options = uiState.pickupOptions,
                     onSelectionChanged = {viewModel.setDate(it)},
+                    onCancelButtonClicked = {},
+                    onNextButtonClicked = {},
                     modifier = Modifier.fillMaxHeight()
                 )
             }
             composable(route = CupcakeScreen.Summary.name) {
                 OrderSummaryScreen(
                     orderUiState = uiState,
+                    onCancelButtonClicked = {},
+                    onSendButtonClicked = {subject: String, summary: String ->},
                     modifier = Modifier.fillMaxHeight()
                 )
             }
