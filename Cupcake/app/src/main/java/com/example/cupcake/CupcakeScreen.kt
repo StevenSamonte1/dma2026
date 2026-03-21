@@ -133,7 +133,9 @@ fun CupcakeApp(
                     options = uiState.pickupOptions,
                     onSelectionChanged = {viewModel.setDate(it)},
                     onCancelButtonClicked = {},
-                    onNextButtonClicked = {},
+                    onNextButtonClicked = {
+                        navController.navigate(CupcakeScreen.Summary.name)
+                    },
                     modifier = Modifier.fillMaxHeight()
                 )
             }
