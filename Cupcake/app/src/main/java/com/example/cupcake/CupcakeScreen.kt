@@ -156,4 +156,5 @@ private fun cancelOrderAndNavigateToStart(
     navController: NavHostController
 ) {
     viewModel.resetOrder()
+    navController.popBackStack(CupcakeScreen.Start, inclusive = false)
 }
