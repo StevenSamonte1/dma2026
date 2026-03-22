@@ -15,6 +15,7 @@
  */
 package com.example.cupcake
 
+import android.content.Context
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -155,6 +156,10 @@ fun CupcakeApp(
             }
         }
     }
+}
+
+private fun shareOrder(context: Context, subject: String, summary: String) {
+
 }
 
 private fun cancelOrderAndNavigateToStart(
