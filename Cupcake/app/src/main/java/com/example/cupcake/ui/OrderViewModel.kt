@@ -109,9 +109,9 @@ class OrderViewModel : ViewModel() {
         }
 
         val toppingPrice = when (topping) {
-            "Cherry" -> 0.30
-            "Powdered Sugar" -> 0.30
-            "Sprinkles" -> 0.50
+            "Cherry - \$0.30 per Cupcake" -> 0.30
+            "Powdered Sugar - \$0.30 per Cupcake" -> 0.30
+            "Sprinkles - \$0.50 per Cupcake" -> 0.50
             else -> 0.0
         }
 
