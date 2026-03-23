@@ -126,10 +126,9 @@ fun CupcakeApp(
                 )
             }
             composable(route = CupcakeScreen.Flavor.name) {
-                val context = LocalContext.current
                 SelectOptionScreen(
                     subtotal = uiState.price,
-                    options = DataSource.flavors.map { id -> context.resources.getString(id) },
+                    options = DataSource.flavors.map { id -> stringResource(id) },
                     onSelectionChanged = {viewModel.setFlavor(it)},
                     onCancelButtonClicked = {
                         cancelOrderAndNavigateToStart(viewModel, navController)
@@ -141,11 +140,10 @@ fun CupcakeApp(
                 )
             }
             composable(route = CupcakeScreen.Topping.name) {
-                val context = LocalContext.current
                 SelectOptionScreen(
                     subtotal = uiState.price,
                     options = DataSource.toppingOptions.map { pair ->
-                        context.getString(pair.first)
+                        stringResource(pair.first)
                     },
                     onSelectionChanged = {viewModel.setTopping(it)},
                     onCancelButtonClicked = {
