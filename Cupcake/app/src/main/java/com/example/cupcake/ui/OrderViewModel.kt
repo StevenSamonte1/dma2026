@@ -107,6 +107,16 @@ class OrderViewModel : ViewModel() {
         if (pickupOptions()[0] == pickupDate) {
             calculatedPrice += PRICE_FOR_SAME_DAY_PICKUP
         }
+
+        val toppingPrice = when (topping) {
+            "Cherry" -> 0.30
+            "Powdered Sugar" -> 0.30
+            "Sprinkles" -> 0.50
+            else -> 0.0
+        }
+
+        calculatedPrice += toppingPrice * quantity
+
         val formattedPrice = NumberFormat.getCurrencyInstance().format(calculatedPrice)
         return formattedPrice
     }
