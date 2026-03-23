@@ -27,10 +27,10 @@ object DataSource {
     )
 
     val toppingOptions = listOf(
-        Pair(R.string.plain, 0),
-        Pair(R.string.cherry, 0.30),
-        Pair(R.string.powdered_sugar, 0.30),
-        Pair(R.string.sprinkles, 0.50)
+        Pair(R.string.plain, 0.0),
+        Pair(R.string.cherry_0_30_per_cupcake, 0.30),
+        Pair(R.string.powdered_sugar_0_30_per_cupcake, 0.30),
+        Pair(R.string.sprinkles_0_50_per_cupcake, 0.50)
     )
 
     val quantityOptions = listOf(
