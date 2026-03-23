@@ -48,8 +48,8 @@ the /images folder in the top-level repo.\
 
 
 
-|    **Extension 1 ${\color{green}-- todo}$**    |    **Extension 2 ${\color{green}-- todo}$**     | **Extension 3 ${\color{green}-- todo}$**    |    **Extension 4 ${\color{green}-- todo}$**     | **Extension 5 ${\color{green}-- todo}$**     |
+|    **Extension 1 ${\color{blue}-- completed}$**    |    **Extension 2 ${\color{blue}-- completed}$**     | **Extension 3 ${\color{blue}-- completed}$**    |    **Extension 4 ${\color{blue}-- completed}$**     | **Extension 5 ${\color{blue}-- completed}$**     |
 |:---------------------------------------------:|:---------------------------------------------:|:---------------------------------------------:|:---------------------------------------------:| :---------------------------------------------:|
-| ![cupcake part 1 - 1](./images/placeholder.jpg) | ![cupcake part 1 - 2](./images/placeholder.jpg) | ![cupcake part 1 - 3](./images/placeholder.jpg) | ![cupcake part 1 - 4](./images/placeholder.jpg) | ![cupcake part 1 - 4](./images/placeholder.jpg) |
+| ![cupcake part 1 - 1](./images/Cupcake_Extension_CupcakeScreen.png) | ![cupcake part 1 - 2](./images/Cupcake_Extension_FlavorScreen.png) | ![cupcake part 1 - 3](./images/Cupcake_Extension_ToppingScreen.png) | ![cupcake part 1 - 4](./images/Cupcake_Extension_PickupScreen.png) | ![cupcake part 1 - 4](./images/Cupcake_Extension_SummaryScreen.png) |
 
 ---
