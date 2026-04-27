@@ -20,27 +20,31 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun TopicScreen(
-    topics: List<String>,
     onTopicClick: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    LazyColumn(
+    val topics = listOf(
+        "Activity & Intent",
+        "JetPack Compose",
+        "Kotlin",
+        "ViewModel & Room"
+    )
+
+    Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
             .fillMaxHeight()
     ) {
-        item {
-            Text(
-                text = "ANDROID TOPICS",
-                style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier.padding(16.dp)
-            )
-        }
+        Text(
+            text = "ANDROID TOPICS",
+            style = MaterialTheme.typography.headlineMedium,
+            modifier = Modifier.padding(16.dp)
+        )
 
-        items(topics) { topic ->
+        topics.forEach { topic ->
             TopicCard(
                 topic = topic,
-                onClick = {onTopicClick(topic)}
+                onClick = { onTopicClick(topic) }
             )
         }
     }
@@ -68,5 +72,5 @@ fun TopicCard(
 @Composable
 fun TopicScreenPreview() {
     val topics = listOf("topic1","topic2","topic3")
-    TopicScreen(topics = topics, onTopicClick = {})
+    TopicScreen(onTopicClick = {})
 }
