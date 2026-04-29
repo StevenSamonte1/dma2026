@@ -18,7 +18,7 @@ import com.dma.studentapplication.model.Question
 @Composable
 fun QuestionScreen(
     question: Question,
-    onAnswerClick: (Int) -> Unit
+    onCardClick: (Int) -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -43,7 +43,7 @@ fun QuestionScreen(
             question.options.forEachIndexed { index, option ->
                 AnswerCard(
                     answerText = option,
-                    onClick = {onAnswerClick(index)}
+                    onClick = {onCardClick(index)}
                 )
             }
         }
@@ -84,6 +84,6 @@ fun QuestionScreenPreview() {
 
     QuestionScreen(
         question = sample,
-        onAnswerClick = {}
+        onCardClick = {}
     )
 }

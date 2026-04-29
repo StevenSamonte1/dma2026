@@ -23,7 +23,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun SummaryScreen() {
+fun SummaryScreen(
+    onButtonClick: () -> Unit
+) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
@@ -41,7 +43,7 @@ fun SummaryScreen() {
         )
 
         Button(
-            onClick = {},
+            onClick = {onButtonClick()},
             contentPadding = PaddingValues(
                 horizontal = 8.dp,
                 vertical = 4.dp
@@ -63,5 +65,5 @@ fun SummaryScreen() {
 @Preview
 @Composable
 fun SummaryScreenPreview() {
-    SummaryScreen()
+    SummaryScreen(onButtonClick = {})
 }

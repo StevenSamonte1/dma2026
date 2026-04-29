@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun TopicScreen(
-    onTopicClick: (String) -> Unit,
+    onCardClick: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val topics = listOf(
@@ -44,7 +44,7 @@ fun TopicScreen(
         topics.forEach { topic ->
             TopicCard(
                 topic = topic,
-                onClick = { onTopicClick(topic) }
+                onClick = { onCardClick(topic) }
             )
         }
     }
@@ -72,5 +72,5 @@ fun TopicCard(
 @Composable
 fun TopicScreenPreview() {
     val topics = listOf("topic1","topic2","topic3")
-    TopicScreen(onTopicClick = {})
+    TopicScreen(onCardClick = {})
 }
