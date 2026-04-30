@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun TopicScreen(
     topics: List<String>,
-    onCardClick: () -> Unit,
+    onCardClick: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
 
@@ -39,7 +39,7 @@ fun TopicScreen(
         topics.forEach { topic ->
             TopicCard(
                 topic = topic,
-                onClick = { onCardClick() }
+                onClick = { onCardClick(topic) }
             )
         }
     }
