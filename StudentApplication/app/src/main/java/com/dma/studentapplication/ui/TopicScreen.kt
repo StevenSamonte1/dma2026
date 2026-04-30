@@ -20,15 +20,10 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun TopicScreen(
-    onCardClick: (String) -> Unit,
+    topics: List<String>,
+    onCardClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val topics = listOf(
-        "Activity & Intent",
-        "JetPack Compose",
-        "Kotlin",
-        "ViewModel & Room"
-    )
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -44,7 +39,7 @@ fun TopicScreen(
         topics.forEach { topic ->
             TopicCard(
                 topic = topic,
-                onClick = { onCardClick(topic) }
+                onClick = { onCardClick() }
             )
         }
     }
@@ -72,5 +67,5 @@ fun TopicCard(
 @Composable
 fun TopicScreenPreview() {
     val topics = listOf("topic1","topic2","topic3")
-    TopicScreen(onCardClick = {})
+    TopicScreen(topics = topics, onCardClick = {})
 }

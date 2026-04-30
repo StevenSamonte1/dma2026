@@ -26,7 +26,14 @@ fun StudentApp(
     ) {
 
         composable(route = StudentAppScreen.Topics.name) {
+            val topics = listOf(
+                "Activity & Intent",
+                "JetPack Compose",
+                "Kotlin",
+                "ViewModel & Room"
+            )
             TopicScreen(
+                topics = topics,
                 onCardClick = {navController.navigate(StudentAppScreen.Questions.name)}
             )
         }
