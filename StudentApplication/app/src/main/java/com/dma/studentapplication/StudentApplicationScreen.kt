@@ -1,7 +1,11 @@
 package com.dma.studentapplication
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -55,21 +59,41 @@ fun StudentApp(
                 loadQuestion(context = context, topicName = topicName)
             }
 
-            val firstQuestion = questionList.questions[0]
+            var currentQuestionIndex by rememberSaveable { mutableStateOf(0) }
+            val currentQuestion = questionList.questions[currentQuestionIndex]
 
-            val sample = Question(
-                questionText = "What is 2 + 2?",
-                options = listOf("3", "4", "5", "6"),
-                correctAnswerIndex = 1
-            )
+            var correctAnswerCount by rememberSaveable { mutableStateOf(0) }
+
             QuestionScreen(
-                question = firstQuestion,
-                onCardClick = {navController.navigate(StudentAppScreen.Summary.name)}
-                )
+                question = currentQuestion,
+                onCardClick = { answerIndex ->
+                    if (answerIndex == currentQuestion.correctAnswerIndex) {
+                        correctAnswerCount++
+                    }
+                    if (currentQuestionIndex < questionList.questions.lastIndex) {
+                        currentQuestionIndex++
+                    }
+                    else
+                    {
+                        navController.navigate(
+                            "${StudentAppScreen.Summary.name}/$correctAnswerCount"
+                        )
+                    }
+                }
+            )
         }
 
-        composable(route = StudentAppScreen.Summary.name) {
+        composable(
+            route = "${StudentAppScreen.Summary.name}/{score}"
+        ) { backStackEntry ->
+
+            val score = backStackEntry.arguments?.getString("score")?.toIntOrNull() ?: 0
+
+            val total = 24
+
             SummaryScreen(
+                score = score,
+                total = total,
                 onButtonClick = {navController.navigate(StudentAppScreen.Topics.name)}
             )
         }

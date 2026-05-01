@@ -24,6 +24,8 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 fun SummaryScreen(
+    score: Int,
+    total: Int,
     onButtonClick: () -> Unit
 ) {
     Column(
@@ -37,7 +39,7 @@ fun SummaryScreen(
                 .padding(16.dp)
         )
         Text(
-            text = "You Scored 10 out of 10",
+            text = "You Scored $score out of $total",
             modifier = Modifier
                 .padding(8.dp)
         )
@@ -65,5 +67,7 @@ fun SummaryScreen(
 @Preview
 @Composable
 fun SummaryScreenPreview() {
-    SummaryScreen(onButtonClick = {})
+    val score = 5
+    val total = 10
+    SummaryScreen(score = score, total = total, onButtonClick = {})
 }
