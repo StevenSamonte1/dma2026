@@ -55,55 +55,39 @@ fun StudentApp(
                     filename = "kotlin"
                 ),
             )
+
+            val context = LocalContext.current
+
             TopicScreen(
                 topics = topics,
                 onCardClick = { topic ->
-                    viewModel.setTopicFilename(topic.filename)
+                    viewModel.loadQuiz(context = context, topicName = topic.filename)
                     navController.navigate(StudentAppScreen.Questions.name)
                 }
             )
         }
 
         composable(route = StudentAppScreen.Questions.name) {
-            val filename = uiState.selectedTopicFilename
 
-            val context = LocalContext.current
+            val currentQuestion = uiState.questions.getOrNull(uiState.currentQuestionIndex)
 
-            val questionList = remember {
-                loadQuestion(context = context, topicName = filename)
+            if (currentQuestion != null) {
+                QuestionScreen(
+                    question = currentQuestion,
+                    onCardClick = { answerIndex ->
+                        viewModel.submitAnswer(answerIndex)
+                        if (uiState.isQuizFinished) {
+                            navController.navigate(StudentAppScreen.Summary.name)
+                        }
+                    }
+                )
             }
-
-            var currentQuestionIndex by rememberSaveable { mutableStateOf(0) }
-            val currentQuestion = questionList.questions[currentQuestionIndex]
-
-            var correctAnswerCount by rememberSaveable { mutableStateOf(0) }
-
-            QuestionScreen(
-                question = currentQuestion,
-                onCardClick = { answerIndex ->
-                    if (answerIndex == currentQuestion.correctAnswerIndex) {
-                        correctAnswerCount++
-                    }
-                    if (currentQuestionIndex < questionList.questions.lastIndex) {
-                        currentQuestionIndex++
-                    }
-                    else
-                    {
-                        navController.navigate(
-                            "${StudentAppScreen.Summary.name}/$correctAnswerCount"
-                        )
-                    }
-                }
-            )
         }
 
-        composable(
-            route = "${StudentAppScreen.Summary.name}/{score}"
-        ) { backStackEntry ->
+        composable(route = StudentAppScreen.Summary.name) {
 
-            val score = backStackEntry.arguments?.getString("score")?.toIntOrNull() ?: 0
-
-            val total = 24
+            val score = uiState.score
+            val total = uiState.questions.size
 
             SummaryScreen(
                 score = score,
