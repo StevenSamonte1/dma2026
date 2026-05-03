@@ -7,12 +7,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.dma.studentapplication.data.loadQuestion
 import com.dma.studentapplication.model.Question
+import com.dma.studentapplication.model.Topics
 import com.dma.studentapplication.ui.QuestionScreen
 import com.dma.studentapplication.ui.SummaryScreen
 import com.dma.studentapplication.ui.TopicScreen
@@ -34,10 +36,18 @@ fun StudentApp(
 
         composable(route = StudentAppScreen.Topics.name) {
             val topics = listOf(
-                "activity_&_intent",
-                "jetpack_compose",
-                "kotlin",
-                "viewModel_&_room"
+                Topics(
+                    titleId = R.string.activity_and_intent_title,
+                    filename = "activity_&amp;_intent"
+                ),
+                Topics(
+                    titleId = R.string.jetpack_compose_title,
+                    filename = "jetpack_compose"
+                ),
+                Topics(
+                    titleId = R.string.kotlin_title,
+                    filename = "kotlin"
+                ),
             )
             TopicScreen(
                 topics = topics,

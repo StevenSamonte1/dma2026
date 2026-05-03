@@ -1,5 +1,6 @@
 package com.dma.studentapplication.ui
 
+import android.adservices.topics.Topic
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -15,13 +16,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.dma.studentapplication.R
+import com.dma.studentapplication.model.Topics
 
 @Composable
 fun TopicScreen(
-    topics: List<String>,
-    onCardClick: (String) -> Unit,
+    topics: List<Topics>,
+    onCardClick: (Topics) -> Unit,
     modifier: Modifier = Modifier
 ) {
 
@@ -31,7 +35,7 @@ fun TopicScreen(
             .fillMaxHeight()
     ) {
         Text(
-            text = "ANDROID TOPICS",
+            text = stringResource(R.string.android_topics_header),
             style = MaterialTheme.typography.headlineMedium,
             modifier = Modifier.padding(16.dp)
         )
@@ -47,7 +51,7 @@ fun TopicScreen(
 
 @Composable
 fun TopicCard(
-    topic: String,
+    topic: Topics,
     onClick: () -> Unit
 ) {
     Card(
@@ -57,7 +61,7 @@ fun TopicCard(
             .clickable {onClick()}
     ) {
         Text(
-            text = topic,
+            text = stringResource(topic.titleId),
             modifier = Modifier.padding(16.dp)
         )
     }
@@ -66,6 +70,19 @@ fun TopicCard(
 @Preview
 @Composable
 fun TopicScreenPreview() {
-    val topics = listOf("topic1","topic2","topic3")
+    val topics = listOf(
+        Topics(
+            titleId = R.string.activity_and_intent_title,
+            filename = "activity_&amp;_intent"
+        ),
+        Topics(
+            titleId = R.string.jetpack_compose_title,
+            filename = "jetpack_compose"
+        ),
+        Topics(
+            titleId = R.string.kotlin_title,
+            filename = "kotlin"
+        )
+    )
     TopicScreen(topics = topics, onCardClick = {})
 }
