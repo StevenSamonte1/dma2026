@@ -8,11 +8,19 @@ import com.dma.studentapplication.data.loadQuestion
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 
 class QuizViewModel : ViewModel() {
 
     private val _uiState = MutableStateFlow(QuizUiState())
     val uiState: StateFlow<QuizUiState> = _uiState.asStateFlow()
+
+    fun setTopicFilename(filename: String) {
+
+        _uiState.update { currentState ->
+            currentState.copy(selectedTopicFilename = filename)
+        }
+    }
 
     fun loadQuiz(
         context: Context,

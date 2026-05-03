@@ -1,6 +1,7 @@
 package com.dma.studentapplication
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -8,6 +9,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -16,6 +19,7 @@ import com.dma.studentapplication.data.loadQuestion
 import com.dma.studentapplication.model.Question
 import com.dma.studentapplication.model.Topics
 import com.dma.studentapplication.ui.QuestionScreen
+import com.dma.studentapplication.ui.QuizViewModel
 import com.dma.studentapplication.ui.SummaryScreen
 import com.dma.studentapplication.ui.TopicScreen
 
@@ -27,8 +31,10 @@ enum class StudentAppScreen {
 
 @Composable
 fun StudentApp(
+    viewModel: QuizViewModel = viewModel(),
     navController: NavHostController = rememberNavController()
 ) {
+    val uiState by viewModel.uiState.collectAsState()
     NavHost(
         navController = navController,
         startDestination = StudentAppScreen.Topics.name
@@ -38,7 +44,7 @@ fun StudentApp(
             val topics = listOf(
                 Topics(
                     titleId = R.string.activity_and_intent_title,
-                    filename = "activity_&amp;_intent"
+                    filename = "activity_&_intent"
                 ),
                 Topics(
                     titleId = R.string.jetpack_compose_title,
@@ -52,21 +58,19 @@ fun StudentApp(
             TopicScreen(
                 topics = topics,
                 onCardClick = { topic ->
-                    navController.navigate("${StudentAppScreen.Questions.name}/$topic")
+                    viewModel.setTopicFilename(topic.filename)
+                    navController.navigate(StudentAppScreen.Questions.name)
                 }
             )
         }
 
-        composable(
-            route = "${StudentAppScreen.Questions.name}/{topicName}"
-        ) { backStackEntry ->
-
-            val topicName = backStackEntry.arguments?.getString("topicName") ?: ""
+        composable(route = StudentAppScreen.Questions.name) {
+            val filename = uiState.selectedTopicFilename
 
             val context = LocalContext.current
 
             val questionList = remember {
-                loadQuestion(context = context, topicName = topicName)
+                loadQuestion(context = context, topicName = filename)
             }
 
             var currentQuestionIndex by rememberSaveable { mutableStateOf(0) }
