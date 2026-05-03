@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">StudentApplication</string>
+    <string name="activity_and_intent_title">Activity &amp; Intent</string>
+    <string name="jetpack_compose_title">Jetpack Compose</string>
+    <string name="kotlin_title">Kotlin</string>
+    <string name="viewmodel_and_room_title">Viewmodel &amp; Room</string>
+    <string name="android_topics_header">ANDROID TOPICS</string>
+    <string name="quiz_finished_header">QUIZ FINISHED!</string>
 </resources>
