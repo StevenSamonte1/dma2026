@@ -9,10 +9,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -33,14 +35,18 @@ fun SummaryScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
             .fillMaxSize()
+            .statusBarsPadding()
+            .padding(16.dp)
     ) {
         Text(
             text = "Quiz Finished!",
+            style = MaterialTheme.typography.displayMedium,
             modifier = Modifier
                 .padding(16.dp)
         )
         Text(
             text = "You Scored $score out of $total",
+            style = MaterialTheme.typography.titleLarge,
             modifier = Modifier
                 .padding(8.dp)
         )
@@ -58,7 +64,7 @@ fun SummaryScreen(
         ) {
             Text(
                 text = "Restart Quiz",
-                fontSize = 8.sp
+                fontSize = 16.sp
             )
         }
     }

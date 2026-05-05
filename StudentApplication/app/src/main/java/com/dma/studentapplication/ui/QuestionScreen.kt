@@ -6,7 +6,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -23,6 +25,8 @@ fun QuestionScreen(
     Column(
         modifier = Modifier
             .fillMaxHeight()
+            .statusBarsPadding()
+            .padding(16.dp)
     ) {
         Card(
             modifier = Modifier
@@ -31,13 +35,13 @@ fun QuestionScreen(
         ) {
             Text(
                 text = "Question1:",
+                style = MaterialTheme.typography.labelSmall,
                 modifier = Modifier.padding(8.dp),
-                fontSize = 12.sp
             )
             Text(
                 text = question.questionText,
+                style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.padding(8.dp),
-                fontSize = 18.sp
             )
 
             question.options.forEachIndexed { index, option ->
@@ -67,7 +71,8 @@ fun AnswerCard(
                 .padding(16.dp)
         ) {
             Text(
-                text = answerText
+                text = answerText,
+                style = MaterialTheme.typography.bodyLarge
             )
         }
     }

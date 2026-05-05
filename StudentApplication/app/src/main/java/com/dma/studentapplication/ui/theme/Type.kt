@@ -20,24 +20,33 @@ val ArOneSans = FontFamily(
 
 // Set of Material typography styles to start with
 val Typography = Typography(
+    titleLarge = TextStyle(
+        fontFamily = AdlamDisplay,
+        fontWeight = FontWeight.Normal,
+        fontSize = 22.sp
+    ),
+
     displayLarge = TextStyle(
-        fontFamily = ArOneSans,
+        fontFamily = AdlamDisplay,
         fontWeight = FontWeight.Normal,
         fontSize = 36.sp
     ),
+
     displayMedium = TextStyle(
         fontFamily = ArOneSans,
         fontWeight = FontWeight.Bold,
-        fontSize = 20.sp
+        fontSize = 24.sp
     ),
-    labelSmall = TextStyle(
-        fontFamily = AdlamDisplay,
-        fontWeight = FontWeight.Normal,
-        fontSize = 14.sp
-    ),
+
     bodyLarge = TextStyle(
-        fontFamily = AdlamDisplay,
+        fontFamily = ArOneSans,
         fontWeight = FontWeight.Normal,
-        fontSize = 14.sp
+        fontSize = 18.sp
     ),
+
+    labelSmall = TextStyle(
+        fontFamily = ArOneSans,
+        fontWeight = FontWeight.Medium,
+        fontSize = 14.sp
+    )
 )
