@@ -21,9 +21,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ModifierLocalBeyondBoundsLayout
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.dma.studentapplication.R
 
 @Composable
 fun SummaryScreen(
@@ -45,7 +47,7 @@ fun SummaryScreen(
                 .padding(16.dp)
         )
         Text(
-            text = "You Scored $score out of $total",
+            text = stringResource(R.string.score_outcome, score, total),
             style = MaterialTheme.typography.titleLarge,
             modifier = Modifier
                 .padding(8.dp)
