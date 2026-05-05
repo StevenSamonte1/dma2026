@@ -48,8 +48,9 @@ fun QuestionScreen(
             )
 
             question.options.forEachIndexed { index, option ->
+                val optionLetter = 'A' + index
                 AnswerCard(
-                    answerText = option,
+                    answerText = "$optionLetter. $option",
                     onClick = {onCardClick(index)}
                 )
             }
