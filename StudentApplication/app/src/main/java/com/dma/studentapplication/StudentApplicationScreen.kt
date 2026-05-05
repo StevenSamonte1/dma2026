@@ -70,10 +70,11 @@ fun StudentApp(
         composable(route = StudentAppScreen.Questions.name) {
 
             val currentQuestion = uiState.questions.getOrNull(uiState.currentQuestionIndex)
-
+            val questionIdx = uiState.currentQuestionIndex + 1
             if (currentQuestion != null) {
                 QuestionScreen(
                     question = currentQuestion,
+                    questionNo = questionIdx,
                     onCardClick = { answerIndex ->
                         viewModel.submitAnswer(answerIndex)
                         if (uiState.isQuizFinished) {
