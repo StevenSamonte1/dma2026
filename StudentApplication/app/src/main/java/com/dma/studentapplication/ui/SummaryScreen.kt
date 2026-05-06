@@ -26,6 +26,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.dma.studentapplication.R
+import com.dma.studentapplication.model.QuestionResults
 
 @Composable
 fun SummaryScreen(
@@ -72,6 +73,10 @@ fun SummaryScreen(
     }
 }
 
+@Composable
+fun QuestionResultsCard() {
+
+}
 
 @Preview
 @Composable
