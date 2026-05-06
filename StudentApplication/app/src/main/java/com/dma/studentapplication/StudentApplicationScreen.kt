@@ -89,10 +89,12 @@ fun StudentApp(
 
             val score = uiState.score
             val total = uiState.questions.size
+            val results = uiState.results
 
             SummaryScreen(
                 score = score,
                 total = total,
+                results = results,
                 onButtonClick = {navController.navigate(StudentAppScreen.Topics.name)}
             )
         }

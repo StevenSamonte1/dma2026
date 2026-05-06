@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -26,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ModifierLocalBeyondBoundsLayout
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -38,6 +41,7 @@ import com.dma.studentapplication.model.QuestionResults
 fun SummaryScreen(
     score: Int,
     total: Int,
+    results: List<QuestionResults>,
     onButtonClick: () -> Unit
 ) {
     Column(
@@ -60,6 +64,11 @@ fun SummaryScreen(
                 .padding(8.dp)
         )
 
+        LazyColumn() {
+            items(results) { result ->
+                QuestionResultsCard(result)
+            }
+        }
 
         Button(
             onClick = {onButtonClick()},
@@ -86,9 +95,9 @@ fun QuestionResultsCard(
 ) {
     val backgroundColor =
         if (result.isCorrect)
-            Color.Green
+            colorResource(R.color.light_green)
         else
-            Color.Red
+            colorResource(R.color.light_red)
 
     Card(
         modifier = Modifier
@@ -122,7 +131,19 @@ fun QuestionResultsCard(
 fun SummaryScreenPreview() {
     val score = 5
     val total = 10
-    SummaryScreen(score = score, total = total, onButtonClick = {})
+
+    val sample = Question(
+        questionText = "What is 2 + 2?",
+        options = listOf("3", "4", "5", "6"),
+        correctAnswerIndex = 1
+    )
+
+    val resultList = listOf(
+        QuestionResults(question = sample, selectedAnswerIndex = 1, isCorrect = true),
+        QuestionResults(question = sample, selectedAnswerIndex = 2, isCorrect = false),
+        QuestionResults(question = sample, selectedAnswerIndex = 1, isCorrect = true),
+    )
+    SummaryScreen(score = score, total = total, results = resultList, onButtonClick = {})
 }
 
 @Preview
