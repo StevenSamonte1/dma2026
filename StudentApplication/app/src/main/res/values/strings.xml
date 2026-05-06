@@ -8,4 +8,7 @@
     <string name="quiz_finished_header">QUIZ FINISHED!</string>
     <string name="question_num">Question %1$d:</string>
     <string name="score_outcome">YOU SCORED %1$d OUT OF %2$d</string>
+    <string name="correct_answer">Correct Answer: %1$s</string>
+    <string name="your_answer">Your Answer: %1$s</string>
+    <string name="restart_quiz">Restart Quiz</string>
 </resources>

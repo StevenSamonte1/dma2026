@@ -52,7 +52,7 @@ fun SummaryScreen(
             .padding(16.dp)
     ) {
         Text(
-            text = "Quiz Finished!",
+            text = stringResource(R.string.quiz_finished_header),
             style = MaterialTheme.typography.displayMedium,
             modifier = Modifier
                 .padding(16.dp)
@@ -64,7 +64,9 @@ fun SummaryScreen(
                 .padding(8.dp)
         )
 
-        LazyColumn() {
+        LazyColumn(
+            modifier = Modifier.weight(1f)
+        ) {
             items(results) { result ->
                 QuestionResultsCard(result)
             }
@@ -82,8 +84,8 @@ fun SummaryScreen(
 
         ) {
             Text(
-                text = "Restart Quiz",
-                fontSize = 16.sp
+                text = stringResource(R.string.restart_quiz),
+                style = MaterialTheme.typography.bodyLarge,
             )
         }
     }
@@ -112,15 +114,24 @@ fun QuestionResultsCard(
             modifier = Modifier.padding(16.dp)
         ) {
 
-            Text(text = result.question.questionText)
+            Text(
+                text = result.question.questionText,
+                style = MaterialTheme.typography.titleLarge
+            )
 
             Spacer(modifier = Modifier.height(8.dp))
-
+            val answer = result.question.options[result.selectedAnswerIndex]
             if (result.isCorrect) {
-                Text(text = "Correct: " + result.question.options[result.selectedAnswerIndex])
+                Text(
+                    text = stringResource(R.string.correct_answer, answer),
+                    style = MaterialTheme.typography.bodyLarge
+                )
             }
             else {
-                Text(text = "Your Answer: ")
+                Text(
+                    text = stringResource(R.string.your_answer, answer),
+                    style = MaterialTheme.typography.bodyLarge
+                    )
             }
         }
     }
