@@ -5,6 +5,7 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import com.dma.studentapplication.data.QuizUiState
 import com.dma.studentapplication.data.loadQuestion
+import com.dma.studentapplication.model.QuestionResults
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -39,7 +40,9 @@ class QuizViewModel : ViewModel() {
 
         var newScore = currentState.score
 
-        if (answerIndex == currentQuestion.correctAnswerIndex) {
+        val isCorrect = answerIndex == currentQuestion.correctAnswerIndex
+
+        if (isCorrect) {
             newScore++
         }
 
@@ -55,11 +58,17 @@ class QuizViewModel : ViewModel() {
         } else {
 
             _uiState.value = currentState.copy(
-                currentQuestionIndex =
-                    currentState.currentQuestionIndex + 1,
-
+                currentQuestionIndex = currentState.currentQuestionIndex + 1,
                 score = newScore
             )
         }
+
+        val result = QuestionResults(
+            question = currentQuestion,
+            selectedAnswerIndex = answerIndex,
+            isCorrect = isCorrect
+        )
+
+        currentState.results + result
     }
 }

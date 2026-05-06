@@ -1,6 +1,7 @@
 package com.dma.studentapplication.data
 
 import com.dma.studentapplication.model.Question
+import com.dma.studentapplication.model.QuestionResults
 
 data class QuizUiState(
     val questions: List<Question> = emptyList(),
@@ -11,5 +12,7 @@ data class QuizUiState(
 
     val score: Int = 0,
 
-    val isQuizFinished: Boolean = false
+    val isQuizFinished: Boolean = false,
+
+    val results: List<QuestionResults> = emptyList()
 )
