@@ -46,12 +46,20 @@ class QuizViewModel : ViewModel() {
             newScore++
         }
 
+        val result = QuestionResults(
+            question = currentQuestion,
+            selectedAnswerIndex = answerIndex,
+            isCorrect = isCorrect
+        )
+        val updatedResults = currentState.results + result
+
         val isLastQuestion = currentState.currentQuestionIndex == currentState.questions.lastIndex
 
         if (isLastQuestion) {
 
             _uiState.value = currentState.copy(
                 score = newScore,
+                results = updatedResults,
                 isQuizFinished = true
             )
 
@@ -59,16 +67,9 @@ class QuizViewModel : ViewModel() {
 
             _uiState.value = currentState.copy(
                 currentQuestionIndex = currentState.currentQuestionIndex + 1,
-                score = newScore
+                score = newScore,
+                results = updatedResults
             )
         }
-
-        val result = QuestionResults(
-            question = currentQuestion,
-            selectedAnswerIndex = answerIndex,
-            isCorrect = isCorrect
-        )
-
-        currentState.results + result
     }
 }
