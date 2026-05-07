@@ -40,3 +40,27 @@ Remember to include how AI has supported your development and understanding if a
 Please limit the wordcount to a maximum of 3000 words
 
 Include a bibliography if appropriate - this is excluded from a word count
+
+### Lifecycle
+
+I learned that mobile apps follow a lifecycle consisting of states such as onCreate(), onStart(), onResume(), onPause(), onStop(), and onDestroy(). These states reflect the nature of how moblie apps are used by the user. In a better sense, it makes it more user friendly being able to have several apps on hold in the background and choosing which one you need or do not need in the moment. I think it was said that modern phones are like mini computers and I think that the lifecycle makes the management of memory on these modern phones operate more smoothly.
+
+### Activity
+
+It is said that an acitivity provides a container or a window for the app to draw its User Interface (UI). I see activities as an available action that you can take and other actions can also be done outside of the current action like how you can take a phone call when you are using a calculator. This made me think that maybe the lock screen and home screen of a moblie phone is also an activity where you can choose which application to open.
+
+### Declarative UI (Compose)
+
+Jetpack Compose is the UI toolkit for android and what stands out to me the most is that they are like functions were you just pass in arguments. I am not very familiar with how other languages handles the creation of UI but the declarative aspect of Jatpack Compose makes it simple and easy to apply. To me the separation of the resources like strings, drawables(images), and fonts, made it easier to apply it across different UI screens.
+
+### LazyLists
+
+Lazy column is one of the Composable functions that is used to display the results of the quiz. Unlike a regular column, a lazy column is more useful in situations where there is a long list of information. Instead of using memory to load all the information at once on the UI, lazy column uses memory to only display what is visible on screen.
+
+### Nav Host
+
+Nav Host refers to the concept of navigating to different UI screen in an application. Like the student application, it consist of different screens, TopicScreen, QuestionScreen, SummaryScreen. It is a important concept because it makes it easier to change the UI and see the flow of data across the app whether data is being inputted or outputted.
+
+### ViewModel
+
+From my understanding, the ViewModel handles the logic of the application when inputed data needs computation or updating the UI. At first, when creating the student application, most of the logic happened in the different routes/navigation. ChatGPT explained that while this works, the larger the code becomes, the harder it is to handle. After applying the concept of ViewModel the my code did indeed become more simple to manage and easier to reference the data that is going to be used by the UI.  
