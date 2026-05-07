@@ -92,7 +92,7 @@ fun StudentApp(
         composable(route = StudentAppScreen.Summary.name) {
 
             val score = uiState.score
-            val total = uiState.questions.size
+            val total = 10
             val results = uiState.results
 
             SummaryScreen(
