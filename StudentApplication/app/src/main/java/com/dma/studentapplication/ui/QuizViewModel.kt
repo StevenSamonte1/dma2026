@@ -53,7 +53,7 @@ class QuizViewModel : ViewModel() {
         )
         val updatedResults = currentState.results + result
 
-        val isLastQuestion = currentState.currentQuestionIndex == 10
+        val isLastQuestion = currentState.currentQuestionIndex == 9
 
         if (isLastQuestion) {
 
