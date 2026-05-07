@@ -59,8 +59,12 @@ Lazy column is one of the Composable functions that is used to display the resul
 
 ### Nav Host
 
-Nav Host refers to the concept of navigating to different UI screen in an application. Like the student application, it consist of different screens, TopicScreen, QuestionScreen, SummaryScreen. It is a important concept because it makes it easier to change the UI and see the flow of data across the app whether data is being inputted or outputted.
+Nav Host refers to the concept of navigating to different UI screen in an application. Like the student application, it consist of different screens, TopicScreen, QuestionScreen, SummaryScreen. It is a important concept because it makes it easier to change the UI and see where data is passed across the app whether data is being inputted or outputted.
 
 ### ViewModel
 
-From my understanding, the ViewModel handles the logic of the application when inputed data needs computation or updating the UI. At first, when creating the student application, most of the logic happened in the different routes/navigation. ChatGPT explained that while this works, the larger the code becomes, the harder it is to handle. After applying the concept of ViewModel the my code did indeed become more simple to manage and easier to reference the data that is going to be used by the UI.  
+From my understanding, the ViewModel handles the logic of the application when inputed data needs computation or updating the UI. At first, when creating the student application, most of the logic happened in the different routes/navigation. ChatGPT explained that while this works, the larger the code becomes, the harder it is to handle. After applying the concept of ViewModel, my code did indeed become more simple to manage and easier to reference the data that is going to be used by the UI. Most data goes in the UiState, UiState is a data class and consist of empty variables to store data changes to display in the UI later like the SummaryScreen to display the score.
+
+### Serialization
+
+In Kotlin there is a @Serialization annotation where it can understand formated data such as JSON. So far I have only used it to decode it make it into a <QuestionsList> so that its data can be passed across different UI screens.
