@@ -54,6 +54,10 @@ fun StudentApp(
                     titleId = R.string.kotlin_title,
                     filename = "kotlin"
                 ),
+                Topics(
+                    titleId = R.string.viewmodel_and_room_title,
+                    filename = "viewmodel_&_room"
+                )
             )
 
             val context = LocalContext.current
